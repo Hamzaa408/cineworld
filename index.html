@@ -6693,4 +6693,20 @@ loadChat();
 })();
 </script>
 </body>
+  <style>
+#toTop{position:fixed;right:16px;bottom:20px;width:46px;height:46px;border:0;border-radius:50%;background:var(--green,#34e0a1);color:#06140e;font-size:22px;font-weight:bold;cursor:pointer;z-index:900;box-shadow:0 4px 12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+#toTop.show{opacity:1;pointer-events:auto}
+</style>
+<button id="toTop" aria-label="Upar jayen">↑</button>
+<script>
+(function(){
+  var b=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    b.classList.toggle("show",window.scrollY>400);
+  },{passive:true});
+  b.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+</script>
 </html>
