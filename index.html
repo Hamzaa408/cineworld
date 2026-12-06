@@ -6534,7 +6534,46 @@ loadChat();
   <script src="tmdb.js"></script>
     <script src="actors-ui.js"></script>
     <script src="extras.js"></script>
-<script>
+  <script>
+(function(){
+  var U = {
+    "ramayana-part-1-2026":{budget:"₹4,000 crore (dono parts)",boxOffice:"₹1,700 crore+ worldwide (19 din)",status:"All-Time Blockbuster",review:"5 November 2026 ko release hui. Ranbir Kapoor, Sai Pallavi aur Yash ki epic ne worldwide Pushpa 2 ko peeche chhoda. Part 2 ab Diwali 2028 mein aayega."},
+    "hunger-games-sunrise-on-the-reaping-2026":{boxOffice:"$419 million worldwide (10 din)",status:"Blockbuster",review:"20 November 2026 ko release hui. Prequel ne sirf 10 din mein pichli prequel ka poora run cross kar diya. $120M US opening."},
+    "godzilla-minus-zero-2026":{budget:"$19 million",boxOffice:"$63 million worldwide (opening weekend)",status:"Blockbuster",review:"Foreign-language film ki US mein sab se badi opening ($31.6M). Kam budget par bari kamyabi."},
+    "clayface-2026":{budget:"$44 million",boxOffice:"$121 million+ worldwide",status:"Hit",review:"23 October 2026 ko release hui. DC ki body-horror ne budget se kai guna kamaya."},
+    "gunmaaster-g9-2026":{budget:"₹50 crore",boxOffice:"₹25.95 crore worldwide (pehla hafta)",status:"Flop",review:"27 November 2026 ko release hui. Emraan Hashmi aur Genelia ki film kamzor opening ke baad pehle hafte mein hi gir gayi."},
+    "yeh-prem-mol-liya-2026":{budget:"₹60 crore",boxOffice:"₹37.43 crore worldwide (pehla hafta)",status:"Flop",review:"27 November 2026 ko release hui. Sooraj Barjatya ki family drama, budget ke muqable kamayi bohat kam."},
+    "udta-teer-2026":{boxOffice:"₹30 crore net (pehla hafta)",status:"Released"},
+    "focker-in-law-2026":{boxOffice:"$60.5 million worldwide (opening)",status:"Average",review:"25 November 2026 ko release hui. 16 saal baad Meet the Parents ka naya part."},
+    "whalefall-2026":{boxOffice:"$31.3 million worldwide",status:"Average",review:"16 October 2026 ko release hui. Survival thriller, doosre hafte mein 59% gir gayi."},
+    "wildwood-2026":{boxOffice:"$16.4 million worldwide (10 din)",status:"Average",review:"23 October 2026 ko release hui. Laika ki fantasy animation, kamzor box office."},
+    "i-play-rocky-2026":{boxOffice:"$9.7 million (US, 5 din)",status:"Average"},
+    "violent-night-2-2026":{boxOffice:"Opening weekend chal raha hai",status:"Just Released"},
+    "awarapan-2-2026":{genre:"Romance, Action",budget:"₹45 crore",boxOffice:"₹217.58 crore worldwide (India net ₹150 crore)",status:"Blockbuster",review:"14 August 2026 ko release hui. Emraan Hashmi ki career ki sab se badi hit."},
+    "resident-evil-2026":{boxOffice:"$384.5 million+ worldwide",status:"Blockbuster"},
+    "verity-2026":{boxOffice:"$162 million+ worldwide",status:"Blockbuster"},
+    "street-fighter-2026":{boxOffice:"$79.6 million worldwide (2 weekend baad)",status:"Flop"},
+    "drishyam-the-conclusion-2026":{boxOffice:"₹407 crore+ worldwide"}
+  };
+  var now = new Date();
+  movies.forEach(function(m){
+    var u = U[m.id];
+    if (u) for (var k in u) m[k] = u[k];
+    var d = m.releaseDate ? new Date(m.releaseDate) : null;
+    var up = ["Coming Soon","Most Awaited","Upcoming Blockbuster","Upcoming"].indexOf(m.status) !== -1;
+    if (up && d && !isNaN(d) && d < now) {
+      m.status = "Released";
+      m.rating = "";
+      if (!u || !u.boxOffice) m.boxOffice = "Collection update jald";
+      m.review = String(m.review||"").replace("release hogi","release hui").replace("aa rahi hai","release hui");
+    }
+    if (m.status === "Released" || m.status === "Just Released") m.rating = "";
+    if (!up && m.rating === "Abhi release nahi hui") m.rating = "";
+  });
+  render();
+  applyFilters();
+})();
+</script>
 /* ===== RATING RAINBOW v2 ===== */
 (function(){
   var st = document.createElement("style");
